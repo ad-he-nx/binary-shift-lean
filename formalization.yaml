@@ -1,0 +1,148 @@
+version: v0.4
+project:
+  name: Counterexamples to a conjecture of Einsiedler and Lindenstrauss
+  description: 'For every R ≥ 2, a closed discrete diagonal copy of ℤᴿ acts on the quotient
+    of SLₙ(ℝ × ℚ₃) by the diagonal copy of SLₙ(ℤ[1/3]), where n = 2R + 2. A single compact invariant
+    set admits a continuous factor onto the binary shift. Every ergodic binary law with nonatomic
+    future lifts to an ergodic probability there. Its entropy in a direction a is the input
+    entropy multiplied by the absolute value of the first coordinate of a.
+
+
+    One lift has zero entropy in every direction, pure point spectrum and strictly ergodic support.
+    On the full quotient there is a compactly supported ergodic probability with zero directional
+    entropies that is singular to every homogeneous probability and every homogeneous average
+    in the stated class. Even after finite-index restriction, every lower-rank factor induced
+    by a continuous group homomorphism on a positive-mass orbit is constant on the compact set.
+    The example uses a compact 3-adic twist in the unrestricted split-torus setting.
+
+
+    Over any field, the elementary one-parameter subgroups on the edges of a finite strongly
+    connected directed graph generate the special linear group.'
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.DS
+  - math.GR
+  msc2020:
+  - 37A17
+  - 37A35
+  - 37A44
+  - 20G25
+sources:
+- title: Counterexamples to a conjecture of Einsiedler and Lindenstrauss
+  authors:
+  - Adam Henriksson
+  location: https://zenodo.org/records/25712284
+  type: paper
+  relationship: formalizes
+  note: Version 3, 28 December 2026. Theorem 2, the zero-entropy consequence on the ambient
+    quotient, and Lemma 3.
+  id: doi:10.5281/zenodo.25712284
+  author_endorsement: participated
+  license: CC-BY-4.0
+- title: Diagonalizable flows on locally homogeneous spaces and number theory
+  authors:
+  - Manfred Einsiedler
+  - Elon Lindenstrauss
+  location: https://math.huji.ac.il/~elon/Publications/ICM2006.pdf
+  type: paper
+  relationship: background
+  note: Conjecture 2.4 in the authors’ version of the 2006 ICM article. Unrestricted formulation
+    for closed higher-rank diagonal groups.
+  id: doi:10.4171/022-2/82
+- title: Joinings of higher rank torus actions on homogeneous spaces
+  authors:
+  - Manfred Einsiedler
+  - Elon Lindenstrauss
+  location: https://arxiv.org/abs/1502.05133v2
+  type: paper
+  relationship: background
+  note: Section 3.1 gives a compact family of twists of a diagonal joining. The singularity
+    assertion here also excludes group averages of homogeneous probabilities.
+  id: doi:10.1007/s10240-019-00103-y
+- title: Recent progress on rigidity properties of higher rank diagonalizable actions and applications
+  authors:
+  - Elon Lindenstrauss
+  location: https://arxiv.org/abs/2101.11114v1
+  type: paper
+  relationship: background
+  note: Definitions 1.2–1.5 and Conjecture 4 impose additional class-A hypotheses.
+  id: arXiv:2101.11114v1
+- title: Multi-invariant measures and subsets on nilmanifolds
+  authors:
+  - Zhiren Wang
+  location: https://arxiv.org/abs/1309.6223v1
+  type: paper
+  relationship: background
+  note: Theorem 1.5 and Section 9 give a related obstruction to invariant fibrations in a nilmanifold
+    setting.
+  id: doi:10.1007/s11854-018-0041-z
+related_formalizations:
+- id: https://zenodo.org/records/25712284
+  relationship: adapts
+  note: The BinaryShift library and its sample checks accompany the cited paper. The original
+    project used Lean and Mathlib 4.24.0.
+status:
+  scope: Theorem 2 in existential form, including the common binary factor, entropy formula,
+    finite-index restrictions, orbit and singularity conclusions and the strictly ergodic example.
+    The comparison also includes the counterexample on the full quotient and the generation
+    theorem of Lemma 3.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: The earlier manuscript A binary shift invisible to lower-rank algebraic factors
+      credits AI assistance with the research, programs and a draft, with the main AI proof
+      contributions from GPT-6.3 Astra. The model attribution for version 3 of the Lean library
+      is unspecified.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: OpenAI Codex (GPT-6) ported the proof library to Lean and Mathlib 4.37.1, adapted
+      the axiom audit, and prepared the standalone statements, comparison proofs and verification
+      files.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The rank parameter in the construction is r = R − 2. The comparison quantifies
+    over the witnesses for the construction and gives the lift on the compact set and the ambient
+    probability as separate existence statements. The proof library specifies the weights and
+    coding, and proves the finite-partition entropy identity. The factor test uses first-countable
+    Hausdorff topological groups, closed target stabilizers and the absence of a discrete copy
+    of the full parameter lattice in the image. No claim concerns arbitrary measurable factors.
+    The compact unit twist excludes the later class-A formulation. The comparison omits the
+    general Lemma 1, the finite-cover and mixing arguments, and Sections 3–8.
+review:
+  status: self-assessed
+  notes: Local proof checks. No independent review is claimed.
+alignment:
+  namespace: BinaryShift.Counterexample
+  statements:
+  - source: Theorem 2 and the zero-entropy counterexample on the full quotient
+    lean: BinaryShift.Counterexample.unrestricted
+    module: Solution
+    status: proved
+  - source: Lemma 3, generation by the elementary subgroups of a strongly connected graph
+    lean: BinaryShift.Counterexample.edge_generation
+    module: Solution
+    status: proved
